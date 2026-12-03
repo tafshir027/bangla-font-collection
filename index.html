@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বাংলা ফন্ট প্রিভিউ ও ডাউনলোড</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>বাংলা ফন্ট প্রিভিউ</h1>
+      <p class="sub">নিজের লেখা টাইপ করে ফন্ট দেখুন, পছন্দ হলে সরাসরি ডাউনলোড করুন।</p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="কন্ট্রোল">
+    <div class="wrap controls-grid">
+      <label class="field grow">
+        <span>ফন্ট খুঁজুন</span>
+        <input id="search" type="search" placeholder="যেমন: Shadhinata, Ekush…" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span>এনকোডিং</span>
+        <div class="seg" id="encSeg" role="group" aria-label="এনকোডিং">
+          <button type="button" data-enc="Unicode" class="on">Unicode</button>
+          <button type="button" data-enc="ANSI V1">ANSI V1</button>
+          <button type="button" data-enc="ANSI V2">ANSI V2</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span>স্টাইল</span>
+        <div class="seg" id="styleSeg" role="group" aria-label="স্টাইল">
+          <button type="button" data-style="regular" class="on">Regular</button>
+          <button type="button" data-style="italic">Italic</button>
+        </div>
+      </div>
+
+      <label class="field size">
+        <span>সাইজ: <b id="sizeVal">36</b>px</span>
+        <input id="size" type="range" min="14" max="120" value="36">
+      </label>
+    </div>
+
+    <div class="wrap texts">
+      <label class="field grow" id="uniField">
+        <span>প্রিভিউ টেক্সট (Unicode)</span>
+        <textarea id="uniText" rows="2" spellcheck="false">আমার সোনার বাংলা, আমি তোমায় ভালোবাসি। ০১২৩৪৫৬৭৮৯</textarea>
+      </label>
+      <label class="field grow" id="ansiField" hidden>
+        <span>প্রিভিউ টেক্সট (ANSI / বিজয় কিবোর্ডে টাইপ করা লেখা)</span>
+        <textarea id="ansiText" rows="2" spellcheck="false">Avgvi †mvbvi evsjv, Avwg †Zvgvq fvjevwm| 0123456789</textarea>
+      </label>
+    </div>
+    <div class="wrap note" id="ansiNote" hidden>
+      ANSI ফন্টে সাধারণ ইউনিকোড বাংলা দেখাবে না। এই ফন্টগুলো বিজয় কিবোর্ড লেআউটের ইংরেজি অক্ষর (যেমন <code>Avgvi</code> = আমার) দিয়ে কাজ করে, তাই উপরের বক্সে সেভাবে লিখুন।
+    </div>
+  </section>
+
+  <main class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>কোনো ফন্ট পাওয়া যায়নি।</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>ফন্ট ফাইলগুলো ব্যবহারের আগে সংশ্লিষ্ট ফন্ট নির্মাতার লাইসেন্স শর্ত দেখে নিন।</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/fonts-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
